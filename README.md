@@ -1,6 +1,6 @@
 # web-dev-projects-main
 
-A curated collection of web development projects built and maintained by **Shivang1538**.
+A collection of web development projects by [Shivang Tiwari (@Shivang1538)](https://github.com/Shivang1538), the publisher and maintainer of this repository.
 
 ## Projects in this repository
 
