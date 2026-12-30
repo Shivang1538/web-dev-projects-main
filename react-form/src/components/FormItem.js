@@ -1,26 +1,17 @@
 import { Form } from "react-bootstrap";
-import { useEffect, useState } from "react";
 
 export const FormItem =  ({ item, onChange, answer })  => {
-  const [currentValue, setCurrentValue] = useState(answer || null);
-
-  useEffect(() => {
-    setCurrentValue(answer || null);
-  }, [answer]);
-
-  const handleChange = (value) => {
-    setCurrentValue(value);
-    onChange(value, item.value);
-  }
+  const currentValue = answer ?? "";
+  const handleChange = (value) => onChange(value, item.value);
 
   switch (item.type) {
     case 'text':
       return (
         <>
-          <Form.Label>{item.label}</Form.Label>
+          <Form.Label htmlFor={item.value}>{item.label}</Form.Label>
           <Form.Control
             type="text"
-            id={item.label}
+            id={item.value}
             onChange={(e) => handleChange(e.target.value)}
             value={currentValue}
           />
@@ -35,7 +26,7 @@ export const FormItem =  ({ item, onChange, answer })  => {
             id="inputPassword5"
             aria-describedby="passwordHelpBlock"
             onChange={(e) => handleChange(e.target.value)}
-            value={currentValue || ""}
+            value={currentValue}
           />
         </>
       );
@@ -51,9 +42,9 @@ export const FormItem =  ({ item, onChange, answer })  => {
           <Form.Select
             aria-label={item.label}
             onChange={(e) => handleChange(e.target.value)}
-            value={currentValue || ""}
+            value={currentValue}
           >
-            <option>{item.label}</option>
+            <option value="">{item.label}</option>
             {item.options.map((opt) => (
               <option key={`${item.value}-${opt}`} value={opt}>{opt}</option>
             ))}
